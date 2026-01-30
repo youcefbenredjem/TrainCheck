@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>TrainCheck</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <h1><i class="fa-solid fa-train"></i> TrainCheck</h1>
+  </header>
+
+  <!-- Main Card -->
+  <main class="container">
+
+    <!-- Status Card -->
+    <section class="status-card" id="statusCard">
+      <div class="status-icon" id="statusIcon">⏳</div>
+      <h2 id="statusText">جاري التحميل...</h2>
+      <p id="statusDesc">يرجى الانتظار لحظة</p>
+    </section>
+
+    <!-- Driver Button -->
+    <button class="driver-login-btn" id="driverBtn">
+      <i class="fa-solid fa-user-gear"></i> دخول السائق
+    </button>
+
+  </main>
+
+  <!-- Login Modal -->
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-box">
+      <h3>🔐 دخول السائق</h3>
+      <input type="email" id="email" placeholder="البريد الإلكتروني">
+      <input type="password" id="password" placeholder="كلمة المرور">
+      <button class="primary-btn" id="loginBtn">تسجيل الدخول</button>
+      <p id="loginMsg"></p>
+      <button class="text-btn" id="closeLogin">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- Driver Panel -->
+  <div class="modal hidden" id="driverModal">
+    <div class="modal-box">
+      <h3>🎛 لوحة تحكم السائق</h3>
+      <button class="success-btn" id="comingBtn">🚆 القطار قادم</button>
+      <button class="danger-btn" id="notComingBtn">⛔ القطار غير قادم</button>
+      <button class="secondary-btn" id="logoutBtn">تسجيل خروج</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
